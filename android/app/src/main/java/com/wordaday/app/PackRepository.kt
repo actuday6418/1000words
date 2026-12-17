@@ -38,7 +38,17 @@ data class LanguageManifest(
     val wordCount: Int
 )
 
+data class RemotePackInfo(
+    val slug: String,
+    val name: String,
+    val flag: String,
+    val wordCount: Int,
+    val sizeBytes: Long
+)
+
 object PackRepository {
+    private const val PACKS_COMMIT = "1fc44b5e"
+    const val BASE_PACK_URL = "https://raw.githubusercontent.com/actuday6418/1000words/$PACKS_COMMIT/packs"
     private const val PREFS = "word_a_day_prefs"
     private const val KEY_ACTIVE_LANG = "active_lang"
     private const val KEY_WORD_OFFSET = "word_offset"
@@ -135,6 +145,29 @@ object PackRepository {
         }
     }
 
+    fun fetchRemoteIndex(): List<RemotePackInfo> {
+        val conn = (URL("$BASE_PACK_URL/index.json").openConnection() as HttpURLConnection).apply {
+            connectTimeout = 10_000
+            readTimeout = 15_000
+        }
+        val body = conn.inputStream.bufferedReader().use { it.readText() }
+        val arr = JSONArray(body)
+        return buildList {
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                add(
+                    RemotePackInfo(
+                        slug = obj.getString("slug"),
+                        name = obj.optString("name", obj.getString("slug")),
+                        flag = obj.optString("flag", ""),
+                        wordCount = obj.optInt("word_count", 0),
+                        sizeBytes = obj.optLong("size_bytes", 0L)
+                    )
+                )
+            }
+        }
+    }
+
     private fun installZipStream(context: Context, slug: String, input: InputStream): LanguageManifest {
         val targetDir = File(packsRoot(context), slug)
         if (targetDir.exists()) targetDir.deleteRecursively()
@@ -171,7 +204,6 @@ object PackRepository {
             localeCode = manifestObj.optString("locale_code", ""),
             wordCount = manifestObj.optInt("word_count", 0)
         )
-        setActiveLanguage(context, manifest.slug)
         return manifest
     }
 

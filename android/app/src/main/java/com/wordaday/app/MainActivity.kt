@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -37,6 +38,7 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -52,6 +54,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -96,13 +99,19 @@ fun WordADayScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var bundledSlugs by remember { mutableStateOf(PackRepository.getBundledPackSlugs(context)) }
     var installedPacks by remember { mutableStateOf(PackRepository.getInstalledPacks(context)) }
+    var remotePacks by remember { mutableStateOf<List<RemotePackInfo>>(emptyList()) }
     var activeSlug by remember { mutableStateOf(PackRepository.getActiveLanguage(context)) }
     var orderMode by remember { mutableStateOf(PackRepository.getOrderMode(context)) }
     var todayData by remember { mutableStateOf(PackRepository.getTodayWord(context)) }
-    var statusMsg by remember { mutableStateOf<String?>(null) }
     var customUrl by remember { mutableStateOf("") }
+    var showSettings by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        remotePacks = runCatching {
+            withContext(Dispatchers.IO) { PackRepository.fetchRemoteIndex() }
+        }.getOrElse { emptyList() }
+    }
 
     fun refreshState() {
         installedPacks = PackRepository.getInstalledPacks(context)
@@ -116,7 +125,29 @@ fun WordADayScreen() {
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Word a Day") })
+            TopAppBar(
+                title = { Text(if (showSettings) "Settings" else "Word a Day") },
+                navigationIcon = {
+                    if (showSettings) {
+                        IconButton(onClick = { showSettings = false }) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_arrow_back),
+                                contentDescription = "Back"
+                            )
+                        }
+                    }
+                },
+                actions = {
+                    if (!showSettings) {
+                        IconButton(onClick = { showSettings = true }) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_settings),
+                                contentDescription = "Settings"
+                            )
+                        }
+                    }
+                }
+            )
         }
     ) { padding ->
         Column(
@@ -127,6 +158,7 @@ fun WordADayScreen() {
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            if (!showSettings) {
             // Today's Word Preview Card
             Card(
                 modifier = Modifier
@@ -230,6 +262,7 @@ fun WordADayScreen() {
                 }
             }
 
+            } else {
             // Word Order Toggle (M3 Segmented Button Row)
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -273,20 +306,12 @@ fun WordADayScreen() {
                     if (mgr.isRequestPinAppWidgetSupported) {
                         mgr.requestPinAppWidget(provider, null, null)
                     } else {
-                        statusMsg = "Launcher does not support pinning widgets directly."
+                        Toast.makeText(context, "Launcher does not support pinning widgets directly.", Toast.LENGTH_SHORT).show()
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Pin Home-Screen Widget")
-            }
-
-            if (statusMsg != null) {
-                Text(
-                    text = statusMsg!!,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
             }
 
             // Bundled / Installed Language Packs
@@ -297,10 +322,12 @@ fun WordADayScreen() {
             )
 
             val installedMap = installedPacks.associateBy { it.slug }
-            val allSlugs = (installedMap.keys + bundledSlugs).distinct().sorted()
+            val remoteMap = remotePacks.associateBy { it.slug }
+            val allSlugs = (installedMap.keys + remoteMap.keys).distinct().sorted()
 
             allSlugs.forEach { slug ->
                 val installed = installedMap[slug]
+                val remote = remoteMap[slug]
                 val isActive = slug == activeSlug
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Row(
@@ -311,38 +338,61 @@ fun WordADayScreen() {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
+                            val title = installed?.let { "${it.flag} ${it.name}" }
+                                ?: remote?.let { "${it.flag} ${it.name}" }
+                                ?: slug.replaceFirstChar { it.uppercase() }
                             Text(
-                                text = installed?.let { "${it.flag} ${it.name}" }
-                                    ?: slug.replaceFirstChar { it.uppercase() },
+                                text = title,
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
+                            val sizeMb = remote?.let { String.format("%.1f MB", it.sizeBytes / (1024.0 * 1024.0)) }
                             Text(
                                 text = when {
                                     isActive -> "Active · ${installed?.wordCount ?: 0} words"
                                     installed != null -> "Installed · ${installed.wordCount} words"
-                                    else -> "Bundled (tap to install)"
+                                    sizeMb != null -> "${remote.wordCount} words · $sizeMb"
+                                    else -> "Available to download"
                                 },
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
-                        if (!isActive) {
-                            Button(onClick = {
+                        Button(
+                            onClick = {
                                 scope.launch {
-                                    statusMsg = "Loading $slug..."
-                                    withContext(Dispatchers.IO) {
-                                        if (installed == null) {
-                                            PackRepository.installBundledPack(context, slug)
-                                        } else {
-                                            PackRepository.setActiveLanguage(context, slug)
+                                    if (installed == null) {
+                                        Toast.makeText(context, "Downloading $slug...", Toast.LENGTH_SHORT).show()
+                                    }
+                                    val result = runCatching {
+                                        withContext(Dispatchers.IO) {
+                                            if (installed == null) {
+                                                PackRepository.downloadAndInstallPack(
+                                                    context,
+                                                    "${PackRepository.BASE_PACK_URL}/$slug.zip",
+                                                    slug
+                                                )
+                                            } else {
+                                                PackRepository.setActiveLanguage(context, slug)
+                                            }
                                         }
                                     }
-                                    statusMsg = "Active language: $slug"
+                                    val msg = result.fold(
+                                        onSuccess = { if (installed == null) "Installed $slug" else "Selected $slug" },
+                                        onFailure = { "Failed: ${it.message}" }
+                                    )
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                                     refreshState()
                                 }
-                            }) {
-                                Text(if (installed == null) "Install" else "Select")
-                            }
+                            },
+                            enabled = !isActive
+                        ) {
+                            Text(
+                                when {
+                                    isActive -> "Selected"
+                                    installed != null -> "Select"
+                                    else -> "Install"
+                                }
+                            )
                         }
                     }
                 }
@@ -367,16 +417,17 @@ fun WordADayScreen() {
                     if (url.isNotBlank()) {
                         val slugHint = url.substringAfterLast('/').removeSuffix(".zip").ifBlank { "custom" }
                         scope.launch {
-                            statusMsg = "Downloading $slugHint..."
+                            Toast.makeText(context, "Downloading $slugHint...", Toast.LENGTH_SHORT).show()
                             val result = runCatching {
                                 withContext(Dispatchers.IO) {
                                     PackRepository.downloadAndInstallPack(context, url, slugHint)
                                 }
                             }
-                            statusMsg = result.fold(
+                            val msg = result.fold(
                                 onSuccess = { "Installed ${it.name}" },
                                 onFailure = { "Download failed: ${it.message}" }
                             )
+                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                             refreshState()
                         }
                     }
@@ -388,6 +439,7 @@ fun WordADayScreen() {
             }
 
             Spacer(modifier = Modifier.height(24.dp))
+            }
         }
     }
 }

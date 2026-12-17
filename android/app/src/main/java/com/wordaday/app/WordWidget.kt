@@ -156,6 +156,7 @@ private fun WidgetContent(data: Pair<LanguageManifest, WordEntry>?) {
 
         Spacer(GlanceModifier.height(8.dp))
 
+        Column(modifier = GlanceModifier.defaultWeight().fillMaxWidth()) {
         // Word + Reading
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
@@ -232,7 +233,8 @@ private fun WidgetContent(data: Pair<LanguageManifest, WordEntry>?) {
             }
         }
 
-        Spacer(GlanceModifier.defaultWeight())
+        }
+
         Spacer(GlanceModifier.height(8.dp))
 
         // Action Pills
