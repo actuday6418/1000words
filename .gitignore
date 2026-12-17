@@ -1,0 +1,14 @@
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
+*.apk
+*.aab
+
+# Raw crawler / scraper data & logs
+raw/
+tatoeba/
+*.log
+__pycache__/
