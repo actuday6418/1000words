@@ -10,5 +10,6 @@ android/local.properties
 # Raw crawler / scraper data & logs
 raw/
 tatoeba/
+words.db
 *.log
 __pycache__/
