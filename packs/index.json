@@ -1,0 +1,219 @@
+[
+  {
+    "slug": "arabic",
+    "name": "Arabic",
+    "flag": "🇸🇦",
+    "word_count": 1000,
+    "size_bytes": 10949885
+  },
+  {
+    "slug": "bulgarian",
+    "name": "Bulgarian",
+    "flag": "🇧🇬",
+    "word_count": 1000,
+    "size_bytes": 3573687
+  },
+  {
+    "slug": "croatian",
+    "name": "Croatian",
+    "flag": "🇭🇷",
+    "word_count": 1000,
+    "size_bytes": 4951961
+  },
+  {
+    "slug": "czech",
+    "name": "Czech",
+    "flag": "🇨🇿",
+    "word_count": 1000,
+    "size_bytes": 3791858
+  },
+  {
+    "slug": "danish",
+    "name": "Danish",
+    "flag": "🇩🇰",
+    "word_count": 1000,
+    "size_bytes": 4307388
+  },
+  {
+    "slug": "dutch",
+    "name": "Dutch",
+    "flag": "🇳🇱",
+    "word_count": 1000,
+    "size_bytes": 18419205
+  },
+  {
+    "slug": "estonian",
+    "name": "Estonian",
+    "flag": "🇪🇪",
+    "word_count": 1000,
+    "size_bytes": 4990214
+  },
+  {
+    "slug": "finnish",
+    "name": "Finnish",
+    "flag": "🇫🇮",
+    "word_count": 1000,
+    "size_bytes": 5579599
+  },
+  {
+    "slug": "greek",
+    "name": "Greek",
+    "flag": "🇬🇷",
+    "word_count": 1000,
+    "size_bytes": 4583154
+  },
+  {
+    "slug": "hebrew",
+    "name": "Hebrew",
+    "flag": "🇮🇱",
+    "word_count": 1000,
+    "size_bytes": 15799399
+  },
+  {
+    "slug": "hindi",
+    "name": "Hindi",
+    "flag": "🇮🇳",
+    "word_count": 1000,
+    "size_bytes": 1926607
+  },
+  {
+    "slug": "hungarian",
+    "name": "Hungarian",
+    "flag": "🇭🇺",
+    "word_count": 1000,
+    "size_bytes": 3834811
+  },
+  {
+    "slug": "indonesian",
+    "name": "Indonesian",
+    "flag": "🇮🇩",
+    "word_count": 1000,
+    "size_bytes": 4509870
+  },
+  {
+    "slug": "italian",
+    "name": "Italian",
+    "flag": "🇮🇹",
+    "word_count": 1000,
+    "size_bytes": 20107415
+  },
+  {
+    "slug": "japanese",
+    "name": "Japanese",
+    "flag": "🇯🇵",
+    "word_count": 1000,
+    "size_bytes": 16615758
+  },
+  {
+    "slug": "korean",
+    "name": "Korean",
+    "flag": "🇰🇷",
+    "word_count": 1000,
+    "size_bytes": 15313032
+  },
+  {
+    "slug": "mandarin",
+    "name": "Mandarin Chinese",
+    "flag": "🇨🇳",
+    "word_count": 1000,
+    "size_bytes": 16777179
+  },
+  {
+    "slug": "norwegian",
+    "name": "Norwegian",
+    "flag": "🇳🇴",
+    "word_count": 1000,
+    "size_bytes": 3540000
+  },
+  {
+    "slug": "polish",
+    "name": "Polish",
+    "flag": "🇵🇱",
+    "word_count": 1000,
+    "size_bytes": 5212638
+  },
+  {
+    "slug": "portuguese",
+    "name": "Portuguese",
+    "flag": "🇧🇷",
+    "word_count": 1000,
+    "size_bytes": 19891692
+  },
+  {
+    "slug": "romanian",
+    "name": "Romanian",
+    "flag": "🇷🇴",
+    "word_count": 1000,
+    "size_bytes": 5411676
+  },
+  {
+    "slug": "russian",
+    "name": "Russian",
+    "flag": "🇷🇺",
+    "word_count": 1000,
+    "size_bytes": 16836068
+  },
+  {
+    "slug": "serbian",
+    "name": "Serbian",
+    "flag": "🇷🇸",
+    "word_count": 1000,
+    "size_bytes": 4934039
+  },
+  {
+    "slug": "slovak",
+    "name": "Slovak",
+    "flag": "🇸🇰",
+    "word_count": 1000,
+    "size_bytes": 4944229
+  },
+  {
+    "slug": "slovenian",
+    "name": "Slovenian",
+    "flag": "🇸🇮",
+    "word_count": 1000,
+    "size_bytes": 5136733
+  },
+  {
+    "slug": "swedish",
+    "name": "Swedish",
+    "flag": "🇸🇪",
+    "word_count": 1000,
+    "size_bytes": 4084283
+  },
+  {
+    "slug": "thai",
+    "name": "Thai",
+    "flag": "🇹🇭",
+    "word_count": 1000,
+    "size_bytes": 4932548
+  },
+  {
+    "slug": "turkish",
+    "name": "Turkish",
+    "flag": "🇹🇷",
+    "word_count": 1000,
+    "size_bytes": 3834929
+  },
+  {
+    "slug": "ukrainian",
+    "name": "Ukrainian",
+    "flag": "🇺🇦",
+    "word_count": 1000,
+    "size_bytes": 5239693
+  },
+  {
+    "slug": "urdu",
+    "name": "Urdu",
+    "flag": "🇵🇰",
+    "word_count": 1000,
+    "size_bytes": 4260453
+  },
+  {
+    "slug": "vietnamese",
+    "name": "Vietnamese",
+    "flag": "🇻🇳",
+    "word_count": 1000,
+    "size_bytes": 3823776
+  }
+]
