@@ -47,7 +47,7 @@ data class RemotePackInfo(
 )
 
 object PackRepository {
-    private const val PACKS_COMMIT = "2f3a6605"
+    private const val PACKS_COMMIT = "800070e9"
     const val BASE_PACK_URL = "https://raw.githubusercontent.com/actuday6418/1000words/$PACKS_COMMIT/packs"
     private const val PREFS = "word_a_day_prefs"
     private const val KEY_ACTIVE_LANG = "active_lang"
