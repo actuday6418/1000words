@@ -3,15 +3,15 @@
     "slug": "arabic",
     "name": "Arabic",
     "flag": "🇸🇦",
-    "word_count": 1000,
-    "size_bytes": 10949885
+    "word_count": 10077,
+    "size_bytes": 21811286
   },
   {
     "slug": "bulgarian",
     "name": "Bulgarian",
     "flag": "🇧🇬",
-    "word_count": 1000,
-    "size_bytes": 3573687
+    "word_count": 10180,
+    "size_bytes": 24264455
   },
   {
     "slug": "croatian",
@@ -24,196 +24,196 @@
     "slug": "czech",
     "name": "Czech",
     "flag": "🇨🇿",
-    "word_count": 1000,
-    "size_bytes": 3791858
+    "word_count": 10076,
+    "size_bytes": 29200952
   },
   {
     "slug": "danish",
     "name": "Danish",
     "flag": "🇩🇰",
-    "word_count": 1000,
-    "size_bytes": 4307388
+    "word_count": 10079,
+    "size_bytes": 20957414
   },
   {
     "slug": "dutch",
     "name": "Dutch",
     "flag": "🇳🇱",
-    "word_count": 1000,
-    "size_bytes": 18419205
+    "word_count": 10045,
+    "size_bytes": 22964142
   },
   {
     "slug": "estonian",
     "name": "Estonian",
     "flag": "🇪🇪",
-    "word_count": 1000,
-    "size_bytes": 4990214
+    "word_count": 6257,
+    "size_bytes": 17148407
   },
   {
     "slug": "finnish",
     "name": "Finnish",
     "flag": "🇫🇮",
-    "word_count": 1000,
-    "size_bytes": 5579599
+    "word_count": 10053,
+    "size_bytes": 36588305
   },
   {
     "slug": "greek",
     "name": "Greek",
     "flag": "🇬🇷",
-    "word_count": 1000,
-    "size_bytes": 4583154
+    "word_count": 10091,
+    "size_bytes": 27123064
   },
   {
     "slug": "hebrew",
     "name": "Hebrew",
     "flag": "🇮🇱",
-    "word_count": 1000,
-    "size_bytes": 15799399
+    "word_count": 9385,
+    "size_bytes": 17829349
   },
   {
     "slug": "hindi",
     "name": "Hindi",
     "flag": "🇮🇳",
-    "word_count": 1000,
-    "size_bytes": 1926607
+    "word_count": 10481,
+    "size_bytes": 19693286
   },
   {
     "slug": "hungarian",
     "name": "Hungarian",
     "flag": "🇭🇺",
-    "word_count": 1000,
-    "size_bytes": 3834811
+    "word_count": 10046,
+    "size_bytes": 27544180
   },
   {
     "slug": "indonesian",
     "name": "Indonesian",
     "flag": "🇮🇩",
-    "word_count": 1000,
-    "size_bytes": 4509870
+    "word_count": 10098,
+    "size_bytes": 22788729
   },
   {
     "slug": "italian",
     "name": "Italian",
     "flag": "🇮🇹",
-    "word_count": 1000,
-    "size_bytes": 20107415
+    "word_count": 10036,
+    "size_bytes": 21326163
   },
   {
     "slug": "japanese",
     "name": "Japanese",
     "flag": "🇯🇵",
-    "word_count": 1000,
-    "size_bytes": 16615758
+    "word_count": 10564,
+    "size_bytes": 30691644
   },
   {
     "slug": "korean",
     "name": "Korean",
     "flag": "🇰🇷",
-    "word_count": 1000,
-    "size_bytes": 15313032
+    "word_count": 10177,
+    "size_bytes": 27560093
   },
   {
     "slug": "mandarin",
     "name": "Mandarin Chinese",
     "flag": "🇨🇳",
-    "word_count": 1000,
-    "size_bytes": 16777179
+    "word_count": 10911,
+    "size_bytes": 26361466
   },
   {
     "slug": "norwegian",
     "name": "Norwegian",
     "flag": "🇳🇴",
-    "word_count": 1000,
-    "size_bytes": 3540000
+    "word_count": 1083,
+    "size_bytes": 2843279
   },
   {
     "slug": "polish",
     "name": "Polish",
     "flag": "🇵🇱",
-    "word_count": 1000,
-    "size_bytes": 5212638
+    "word_count": 10039,
+    "size_bytes": 32028881
   },
   {
     "slug": "portuguese",
     "name": "Portuguese",
     "flag": "🇧🇷",
-    "word_count": 1000,
-    "size_bytes": 19891692
+    "word_count": 10048,
+    "size_bytes": 29536585
   },
   {
     "slug": "romanian",
     "name": "Romanian",
     "flag": "🇷🇴",
-    "word_count": 1000,
-    "size_bytes": 5411676
+    "word_count": 10051,
+    "size_bytes": 27264412
   },
   {
     "slug": "russian",
     "name": "Russian",
     "flag": "🇷🇺",
-    "word_count": 1000,
-    "size_bytes": 16836068
+    "word_count": 10028,
+    "size_bytes": 28122154
   },
   {
     "slug": "serbian",
     "name": "Serbian",
     "flag": "🇷🇸",
     "word_count": 1000,
-    "size_bytes": 4934039
+    "size_bytes": 2470836
   },
   {
     "slug": "slovak",
     "name": "Slovak",
     "flag": "🇸🇰",
-    "word_count": 1000,
-    "size_bytes": 4944229
+    "word_count": 7619,
+    "size_bytes": 20150553
   },
   {
     "slug": "slovenian",
     "name": "Slovenian",
     "flag": "🇸🇮",
     "word_count": 1000,
-    "size_bytes": 5136733
+    "size_bytes": 1876947
   },
   {
     "slug": "swedish",
     "name": "Swedish",
     "flag": "🇸🇪",
-    "word_count": 1000,
-    "size_bytes": 4084283
+    "word_count": 10044,
+    "size_bytes": 20740465
   },
   {
     "slug": "thai",
     "name": "Thai",
     "flag": "🇹🇭",
-    "word_count": 1000,
-    "size_bytes": 4932548
+    "word_count": 10333,
+    "size_bytes": 34216207
   },
   {
     "slug": "turkish",
     "name": "Turkish",
     "flag": "🇹🇷",
     "word_count": 10022,
-    "size_bytes": 4519754
+    "size_bytes": 27627820
   },
   {
     "slug": "ukrainian",
     "name": "Ukrainian",
     "flag": "🇺🇦",
-    "word_count": 1000,
-    "size_bytes": 5239693
+    "word_count": 10069,
+    "size_bytes": 27476121
   },
   {
     "slug": "urdu",
     "name": "Urdu",
     "flag": "🇵🇰",
-    "word_count": 1000,
-    "size_bytes": 4260453
+    "word_count": 5794,
+    "size_bytes": 11721634
   },
   {
     "slug": "vietnamese",
     "name": "Vietnamese",
     "flag": "🇻🇳",
-    "word_count": 1000,
-    "size_bytes": 3823776
+    "word_count": 10400,
+    "size_bytes": 18965450
   }
 ]
